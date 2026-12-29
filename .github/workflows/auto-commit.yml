@@ -1,9 +1,9 @@
-﻿name: Auto commit generated changes
+﻿name: Daily auto commit
 
 on:
   push:
     branches:
-      - codex/install-git-auto-commit
+      - codex/daily-empty-commit
   workflow_dispatch:
   schedule:
     # 00:00 Asia/Colombo (UTC+05:30)
@@ -21,7 +21,9 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Commit changed files
+      - name: Create daily commit
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: "chore: auto-commit generated changes"
+          commit_message: "chore: daily automated activity"
+          skip_dirty_check: true
+          commit_options: --allow-empty
