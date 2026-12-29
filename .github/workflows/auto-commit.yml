@@ -5,6 +5,9 @@ on:
     branches:
       - codex/install-git-auto-commit
   workflow_dispatch:
+  schedule:
+    # 00:00 Asia/Colombo (UTC+05:30)
+    - cron: '30 18 * * *'
 
 permissions:
   contents: write
